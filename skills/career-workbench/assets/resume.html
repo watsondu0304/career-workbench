@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>[姓名] · 简历</title>
+  <style>
+    @page { size: letter; margin: 14pt 38.18pt 20pt 40.2pt; }
+    * { box-sizing: border-box; }
+    html { background: white; }
+    body {
+      margin: 0; color: #111; background: white;
+      font: 8.04pt/11.55pt "Times New Roman", SimSun, "宋体", "Songti SC", "Noto Serif CJK SC", serif;
+      line-break: strict; overflow-wrap: break-word;
+    }
+    main { width: 100%; max-width: 533.62pt; margin: 14pt auto; }
+    .masthead { position: relative; height: 87.6pt; }
+    .identity {
+      position: absolute; top: 15.7pt; left: calc(50% - 1.01pt);
+      transform: translateX(-50%); width: calc(100% - 136pt); text-align: center;
+    }
+    h1 { font-size: 14.04pt; line-height: 17pt; margin: 0 0 1.4pt; }
+    .contact { font-size: 9pt; line-height: 12pt; margin: 0; }
+    .portrait { position: absolute; right: 0; top: 0; width: 64pt; height: 85.3333pt; object-fit: contain; }
+    section { position: relative; margin: 0; padding: 1.44pt 0 4.2pt 1.44pt; }
+    /* A 1 CSS pixel rectangle scaled by 1.92 prints at 1.44 pt. */
+    section::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+      transform: scaleY(1.92); transform-origin: left top; background: #222;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    h2 { margin: 0 0 4.5pt; font-size: 9pt; line-height: 12pt; break-after: avoid; }
+    .entry + .entry { margin-top: 2.8pt; }
+    .row { display: flex; align-items: baseline; justify-content: space-between; gap: 8pt; break-after: avoid; }
+    h3 { font-size: 9pt; line-height: 11pt; margin: 0; }
+    .when { flex: none; font-size: 8.52pt; line-height: 11pt; font-weight: bold; text-align: right; }
+    .role { margin: 0; font-style: italic; break-after: avoid; }
+    html:lang(zh) :is(h1, h2, h3, strong, .when) {
+      font-family: "Times New Roman", "Source Han Serif SC", "Noto Serif CJK SC",
+                   STZhongsong, "华文中宋", SimSun, "宋体", serif;
+      font-weight: 700;
+    }
+    html:lang(zh) .role { width: fit-content; font-style: normal; transform: skewX(-10deg); transform-origin: left bottom; }
+    p { margin: 0; }
+    ul { margin: 0; padding: 0 0 0 17pt; }
+    li { margin: 0; padding: 0; break-inside: avoid; }
+    :lang(en) body { font-size: 8.25pt; line-height: 10.45pt; }
+    @media screen { main { width: calc(100% - 30px); } }
+    @media print { main { max-width: none; margin: 0; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <div class="identity">
+        <h1>[姓名]</h1>
+        <p class="contact">[电话] | [邮箱]</p>
+      </div>
+      <template id="candidate-portrait"><img class="portrait" alt="候选人提供的照片"></template>
+    </header>
+    <section>
+      <h2>教育背景</h2>
+      <div class="entry">
+        <div class="row"><h3>[学校]</h3><span class="when">[起止年月] | [地点]</span></div>
+        <p class="role">[学位与专业]</p>
+        <p><strong>相关课程：</strong>[与岗位相关的课程或研究方向]</p>
+      </div>
+    </section>
+    <section>
+      <h2>工作经历</h2>
+      <div class="entry">
+        <div class="row"><h3>[公司或机构]</h3><span class="when">[起止年月] | [地点]</span></div>
+        <p class="role">[部门与职务]</p>
+        <ul><li>[本人承担的任务、使用的材料与方法]</li><li>[关键判断、实际交付和用途]</li></ul>
+      </div>
+    </section>
+    <section>
+      <h2>项目成果</h2>
+      <div class="entry">
+        <div class="row"><h3>[项目名称]</h3><span class="when">[起止年月] | [地点]</span></div>
+        <p class="role">[项目性质与本人角色]</p>
+        <ul><li>[问题、分工、方法及产出]</li></ul>
+      </div>
+    </section>
+    <section>
+      <h2>其他技能</h2>
+      <p><strong>技术技能：</strong>[工具与具体使用场景]</p>
+      <p><strong>语言能力：</strong>[语言及实际使用能力]</p>
+    </section>
+    <section>
+      <h2>活动与兴趣爱好</h2>
+      <p><strong>活动：</strong>[参与方式、本人负责的工作或产出]</p>
+      <p><strong>兴趣爱好：</strong>[本人希望呈现的兴趣]</p>
+    </section>
+  </main>
+</body>
+</html>
