@@ -2,14 +2,28 @@
 
 [简体中文](README.md) · **English**
 
+**Local release candidate v1.1.0-rc.1** · [Release notes](RELEASE_NOTES.md) · [Public v1.0.0 release](https://github.com/watsondu0304/career-workbench/releases/tag/v1.0.0)
+
 Start with an old résumé, a job posting or a few notes about what you have done. Career Workbench matches the employer’s requirements to your experience and helps you write a résumé in Chinese or English. It can follow your existing layout or use the included one-page template. You can also use it to check openings, practise assessments and prepare for interviews.
 
 Install it in Codex, Claude or Google Antigravity, or use the written guides in DeepSeek, Doubao and other chat assistants that accept text. [Download the skill ZIP](career-workbench.zip).
 
+## Screen openings on your computer
+
+Unzip the package. From the directory containing the `career-workbench` folder, run the command below with Python 3.8 or newer. Open the local address printed in the terminal. Reuse the same private data directory when you return.
+
+```console
+python career-workbench/scripts/job_board.py --data-dir career-private
+```
+
+1. In an empty workspace, choose **载入虚构示例** to try the fictional data. For your own search results, follow the example JSON format and select **导入批次 JSON**. Filter by search date and batch. Openings and leads have separate lists. Inspect each source and record what you verified.
+2. Keep, dismiss or restore individual records. The day is marked complete once all its batches and leads are resolved. A role can appear on several dates and still have one application.
+3. Associate a résumé filename with a role. After applying, confirm that individual role and record the actual submission date and version if known. Open **投递台账** to revisit or export the confirmed ledger before interview practice. The board interface is in Chinese. [Preview with fictional openings](job-board-preview.png) · [Board guide and import format](skills/career-workbench/references/job-board.md)
+
 ## Try it with one role
 
 1. Share the job description or a screenshot and your résumé. If you are starting from scratch, list your education, work or projects, and what you personally delivered. Add your preferred template if you have one.
-2. Specify the output. You can ask for one revised bullet, a one-page English PDF, a cover email or a complete résumé. The skill keeps dates, responsibilities and outcomes grounded in the material you share.
+2. Specify the output. You can ask for one revised bullet, a one-page English PDF, a cover email or a complete résumé. The skill identifies the problem, your responsibility, the method, the deliverable and the verifiable outcome. Figures retain their time window, units and denominator or baseline. Chinese and English versions are checked independently for pagination, reading order and alignment. [Worked examples](skills/career-workbench/references/resumes.md)
 3. Rehearse with the version you plan to send. Ask for one interview question at a time, or request an answer that fits a particular time limit.
 
 > Here are my résumé and the job posting. Tailor my experience to the role in one page of English, keep my dates and responsibilities accurate, then ask me one interview question about a bullet you rewrote.
@@ -19,6 +33,7 @@ Install it in Codex, Claude or Google Antigravity, or use the written guides in 
 | Your starting point | What the skill helps produce |
 | --- | --- |
 | A list of jobs or a screenshot | Verified application links, eligibility, deadlines, fit and specific open questions |
+| Openings collected on multiple dates or in multiple batches | A filterable local board, source checks, decisions and a deduplicated application ledger with submitted résumé versions |
 | Previous work, a draft résumé or a job description | Role-specific bullets, a complete Chinese or English résumé, or a ready-to-copy application email |
 | A practice question or chart | An answer with a checkable calculation, or the reasoning behind situational choices |
 | The résumé you submitted and an interview time limit | A mock interview with follow-ups, technical practice and spoken answers in your own words |

@@ -1,0 +1,54 @@
+{
+  "batches": [
+    {
+      "day": "2025-03-10",
+      "batch": "晨间检索",
+      "items": [
+        {
+          "kind": "job", "employer": "示例纸品社", "role": "运营分析实习生",
+          "city": "示例东区", "campaign": "春季实习", "team": "经营分析组", "posting_id": "OPS-17",
+          "posting_url": "https://careers.example.invalid/east/ops-17",
+          "summary": "分析跨月退货差异。核对是否接受当前毕业批次。",
+          "sources": [
+            {"label": "虚构雇主岗位页", "url": "https://careers.example.invalid/east/ops-17", "evidence": "列出数据核对职责和工作地点，未披露毕业窗口。", "as_of": "2025-03-10"}
+          ]
+        }
+      ]
+    },
+    {
+      "day": "2025-03-11",
+      "batch": "岗位复核",
+      "items": [
+        {
+          "kind": "job", "employer": "示例纸品社", "role": "运营分析实习生",
+          "city": "示例东区", "campaign": "春季实习", "team": "经营分析组", "posting_id": "OPS-17",
+          "sources": [
+            {"label": "虚构招聘简章", "url": "https://notices.example.invalid/spring/17", "evidence": "转载写有每周三天，需向雇主核实。", "as_of": "2025-03-11"}
+          ]
+        },
+        {
+          "kind": "job", "employer": "示例纸品社", "role": "运营分析实习生",
+          "city": "示例西区", "campaign": "春季实习", "team": "经营分析组", "posting_id": "OPS-17",
+          "posting_url": "https://careers.example.invalid/west/ops-17",
+          "summary": "此职缺使用相同编号，工作地点为西区。",
+          "sources": [
+            {"label": "虚构西区岗位页", "url": "https://careers.example.invalid/west/ops-17", "evidence": "西区单独接受申请。", "as_of": "2025-03-11"}
+          ]
+        }
+      ]
+    },
+    {
+      "day": "2025-03-11",
+      "batch": "线索回看",
+      "items": [
+        {
+          "kind": "lead", "employer": "示例纤维工坊", "role": "研究方向招募意向",
+          "city": "示例北区", "campaign": "春季实习", "summary": "待核实具体职缺、职责和申请入口。",
+          "sources": [
+            {"label": "虚构说明会截图", "evidence": "只提到有研究需求，未公布单岗公告。", "as_of": "2025-03-11"}
+          ]
+        }
+      ]
+    }
+  ]
+}

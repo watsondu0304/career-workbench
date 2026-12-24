@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>岗位筛选 · Career Workbench</title>
+  <link rel="stylesheet" href="/board.css">
+  <script src="/board.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div><h1>岗位筛选</h1><p>Career Workbench</p></div>
+    <div class="actions">
+      <button id="refresh" type="button">刷新</button>
+      <button id="sample" type="button">载入虚构示例</button>
+      <label class="button primary file-button">导入批次 JSON<input id="import" type="file" accept=".json,application/json"></label>
+    </div>
+  </header>
+  <main>
+    <nav aria-label="工作区">
+      <button id="board-tab" aria-pressed="true">筛选看板</button>
+      <button id="ledger-tab" aria-pressed="false">投递台账</button>
+    </nav>
+    <p id="message" role="status" aria-live="polite"></p>
+    <section id="board" aria-label="筛选看板">
+      <div class="filters">
+        <label>检索日期<select id="day"></select></label>
+        <label>检索批次<select id="batch"></select></label>
+        <label>筛选状态<select id="decision">
+          <option value="">全部状态</option><option value="open">待筛</option>
+          <option value="keep">留意</option><option value="hide">已划掉</option><option value="applied">已投递</option>
+        </select></label>
+        <label>查找<input type="search" id="search" placeholder="机构、岗位、城市或编号"></label>
+      </div>
+      <div class="day-summary" id="day-summary"></div>
+      <div class="workspace">
+        <section class="panel list-panel" aria-label="当日清单">
+          <div class="switch" aria-label="记录类型">
+            <button id="jobs" aria-pressed="true">具体岗位</button>
+            <button id="leads" aria-pressed="false">待核线索</button>
+          </div>
+          <div id="list"></div>
+        </section>
+        <section class="panel detail" id="detail" aria-label="记录详情"></section>
+      </div>
+    </section>
+    <section id="ledger" class="panel ledger" aria-label="已确认投递" hidden>
+      <div class="ledger-head"><h2>已确认投递</h2><button id="export">导出台账 JSON</button></div>
+      <div id="applications"></div>
+    </section>
+  </main>
+  <dialog id="editor" aria-labelledby="dialog-title">
+    <form id="editor-form">
+      <h2 id="dialog-title"></h2><p id="dialog-context"></p>
+      <div id="fields"></div>
+      <p id="dialog-error" role="alert"></p>
+      <div class="dialog-actions"><button type="button" id="cancel">取消</button><button class="primary" id="save" type="submit">保存</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
