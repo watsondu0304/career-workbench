@@ -2,11 +2,11 @@
 
 [简体中文](README.md) · **English**
 
-**Local release candidate v1.1.0-rc.1** · [Release notes](RELEASE_NOTES.md) · [Public v1.0.0 release](https://github.com/watsondu0304/career-workbench/releases/tag/v1.0.0)
+**v1.1.0** · [Download the skill ZIP](https://github.com/watsondu0304/career-workbench/raw/refs/tags/v1.1.0/career-workbench.zip) · [Release notes](RELEASE_NOTES.md)
 
 Start with an old résumé, a job posting or a few notes about what you have done. Career Workbench matches the employer’s requirements to your experience and helps you write a résumé in Chinese or English. It can follow your existing layout or use the included one-page template. You can also use it to check openings, practise assessments and prepare for interviews.
 
-Install it in Codex, Claude or Google Antigravity, or use the written guides in DeepSeek, Doubao and other chat assistants that accept text. [Download the skill ZIP](career-workbench.zip).
+Use the local board to screen openings, check sources and track which résumé you sent for each role. Install the skill in Codex, Claude or Google Antigravity, or use the written guides in DeepSeek, Doubao and other chat assistants that accept text.
 
 ## Screen openings on your computer
 

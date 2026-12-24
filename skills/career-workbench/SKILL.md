@@ -2,7 +2,7 @@
 name: career-workbench
 description: "求职工作台。适用于岗位检索与分批筛选、投递和简历版本核对、按真实贡献定制中英文简历、招聘测评与模拟面试。Job screening, application tracking, evidence-based résumés, assessments and interview practice."
 metadata:
-  version: "1.1.0-rc.1"
+  version: "1.1.0"
 ---
 
 # 求职工作台

@@ -2,15 +2,13 @@
 
 **简体中文** · [English](README.en.md)
 
-**本地候选版 v1.1.0-rc.1**　[版本说明](RELEASE_NOTES.md) · [公开版 v1.0.0](https://github.com/watsondu0304/career-workbench/releases/tag/v1.0.0)
+**v1.1.0** · [下载技能 ZIP](https://github.com/watsondu0304/career-workbench/raw/refs/tags/v1.1.0/career-workbench.zip) · [版本说明](RELEASE_NOTES.md)
 
 求职工作台可以从一份旧简历、一张岗位截图，或者几段零散的经历开始。把你做过的事和想投的岗位交给它，它会对照招聘要求，挑出最相关的经历，沿用你的模板或使用内置单栏模板，整理成中文或英文简历。需要照片时，你再提供自己的照片。
 
-它也能帮你核验招聘机会、练习测评和模拟面试。可作为技能用于 Codex、Claude 和 Google Antigravity，也可将文字指南用于 DeepSeek、豆包及其他能阅读材料的 AI 聊天客户端。
+投递前，可以在本地看板按日期和批次筛选岗位、核对来源。投递后，逐岗记下实际递交的简历版本，方便练习测评和模拟面试。可作为技能用于 Codex、Claude 和 Google Antigravity，也可将文字指南用于 DeepSeek、豆包及其他能阅读材料的 AI 聊天客户端。
 
-Career Workbench turns your experience and a job description into a tailored résumé in Chinese or English. Use it to verify openings, practise assessments and rehearse interviews. Install it in compatible agent clients, or paste the guides into a chat with DeepSeek, Doubao or another assistant. [Read the English guide](README.en.md).
-
-[下载技能安装包](career-workbench.zip)
+Career Workbench turns your experience and a job description into a tailored résumé in Chinese or English. Screen openings on a local board, track the résumé you sent, practise assessments and rehearse interviews. [Read the English guide](README.en.md).
 
 ## 在本机筛选岗位
 
