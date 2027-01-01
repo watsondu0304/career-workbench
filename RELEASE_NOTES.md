@@ -1,27 +1,23 @@
-# 求职工作台 v1.1.0 · Career Workbench
+# 求职工作台 v1.2.0 · Career Workbench
 
-[下载技能 ZIP · Download the skill ZIP](https://github.com/watsondu0304/career-workbench/raw/refs/tags/v1.1.0/career-workbench.zip) · [中文使用说明](https://github.com/watsondu0304/career-workbench/blob/v1.1.0/README.md) · [English guide](https://github.com/watsondu0304/career-workbench/blob/v1.1.0/README.en.md)
+[Windows 助手 · EXE](https://github.com/watsondu0304/career-workbench/raw/refs/tags/v1.2.0/CareerWorkbench.exe) · [技能包 · ZIP](https://github.com/watsondu0304/career-workbench/raw/refs/tags/v1.2.0/career-workbench.zip) · [中文说明](https://github.com/watsondu0304/career-workbench/blob/v1.2.0/README.md) · [English guide](https://github.com/watsondu0304/career-workbench/blob/v1.2.0/README.en.md) · [SHA-256](https://github.com/watsondu0304/career-workbench/blob/v1.2.0/SHA256SUMS.txt)
 
 ## 中文
 
-本版新增本地岗位筛选看板，并更新中英文简历写法。收到面试邀请时，可以从台账查到该岗位当时递交的简历版本。
+开发者主要从事金融行业工作，工具在岗位检索、技能识别和匹配评分上优先适配了金融岗位。其他行业也可以使用，部分岗位的技能要求和评分依据可能需要手动调整。
 
-- **本地筛选。** 按检索日期和批次查看具体岗位与待核线索，逐条保留来源、披露事实和核对结果。可留意、划掉、恢复，整日筛完状态覆盖全部批次。
-- **投递与简历版本。** 同岗跨来源或跨日再现时沿用记录。本人逐岗确认实际提交，台账分别保存实际投递日、确认日及当时的简历版本。可导出 JSON。
-- **量化简历。** 从 JD 选出真实问题与个人动作，用方法、交付物和可核实的结果说明贡献。补足数字的时间、单位、样本或基线，以同一组事实核对中英文单页版式。
+- **按本人经历匹配岗位。** 从茶饮、配送、工程、投研或自定义行业开始，核对真实技能、地区、计薪口径、排班和证照。按完整 JD 解释匹配分，缺少的证据单列。
+- **联网检索与台账。** 分开记录具体职位、公开线索与雇主依据。按日期和批次回到筛选结果，保留状态历史、实投版本和回执。演示数据单独保存。
+- **Windows 投递助手。** BOSS 直聘与猎聘默认只筛选。可连续读取可见职位，预览简历图或单页 PDF。联系前核对 1 至 8 个同平台岗位和逐岗招呼语，仅执行明确授权的这一轮。文字、图片和正式投递分别核对，遇验证或不确定即停止。
 
-解压安装包后，在包含 `career-workbench` 文件夹的目录运行下方命令，再打开终端显示的本机网址。看板需要 Python 3.8 或更新版本。台账保存在自己指定的数据目录中，首次试用可载入虚构示例。
-
-```console
-python career-workbench/scripts/job_board.py --data-dir career-private
-```
+Windows EXE 未签名，需要 .NET Framework 4.8 和本机 Python 3.8+。平台窗口与预览另需 Edge 或 Chrome、Playwright、Pillow 和 pypdfium2。真实发信、上传及正式投递尚未实测。升级前备份旧数据，使用原目录启动。技能安装名仍为 `career-workbench`。
 
 ## English
 
-This release adds a local job board and updates the guidance for writing evidence-based résumés. When an interview invitation arrives, you can look up the version you sent for that role.
+The developer works primarily in finance. Search, skill recognition and scoring were tuned for financial roles first. Other fields may need manual adjustments to keywords, requirements or weights.
 
-- Filter openings and leads by search date and batch. Check individual sources, record findings, keep or dismiss items, and restore them later. Completion covers the whole day.
-- A role appearing in several batches keeps one application entry. Confirm each actual submission and capture its date and résumé version. Export the confirmed ledger as JSON.
-- Tailor bullets to the role using the problem, personal responsibilities, method, deliverable and a supportable result. Keep the scope of each figure and check the Chinese and English one-page layouts separately.
+- Review your own experience and skills for food service, delivery, engineering, finance or a custom field. Compare roles with evidence, pay units, shifts and credentials.
+- Search public listings and employer information. Keep leads separate, revisit batches, merge trusted backups and link receipts to the résumé you actually sent.
+- The Windows assistant starts in screening mode. Review 1–8 roles on one platform and authorize only that round. Text, image and application receipts are tracked separately.
 
-Unzip the package and run the command above from the directory containing `career-workbench/`. Open the local address printed in the terminal. The board uses Python 3.8 or newer and stores its ledger in your chosen private directory. A fictional batch is included for practice.
+The unsigned Windows launcher requires .NET Framework 4.8 and local Python 3.8+. Platform and preview features also need Edge or Chrome, Playwright, Pillow and pypdfium2. BOSS Zhipin and Liepin delivery flows were tested on local simulations only. Back up the old data directory before reusing it. The skill name remains `career-workbench`.

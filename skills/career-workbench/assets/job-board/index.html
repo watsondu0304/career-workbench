@@ -6,22 +6,79 @@
   <title>岗位筛选 · Career Workbench</title>
   <link rel="stylesheet" href="/board.css">
   <script src="/board.js" defer></script>
+  <script src="/workbench.js" defer></script>
 </head>
 <body>
   <header class="top">
-    <div><h1>岗位筛选</h1><p>Career Workbench</p></div>
+    <div><p class="brand">CAREER WORKBENCH &nbsp; / &nbsp; 1.2</p><h1>求职工作台</h1></div>
     <div class="actions">
       <button id="refresh" type="button">刷新</button>
-      <button id="sample" type="button">载入虚构示例</button>
+      <button id="sample" type="button">离线演示</button>
+      <button id="profile" type="button">个人资料</button>
+      <button id="manual" type="button">录入岗位</button>
       <label class="button primary file-button">导入批次 JSON<input id="import" type="file" accept=".json,application/json"></label>
     </div>
   </header>
   <main>
     <nav aria-label="工作区">
       <button id="board-tab" aria-pressed="true">筛选看板</button>
+      <button id="find-tab" aria-pressed="false">联网检索</button>
       <button id="ledger-tab" aria-pressed="false">投递台账</button>
+      <button id="desk-tab" aria-pressed="false">投递助手</button>
+      <button id="backup-tab" aria-pressed="false">历史与备份</button>
+      <button id="exit">退出工作台</button>
     </nav>
+    <p id="demo-hint" hidden>正在使用独立演示库 · 全部为虚构资料 · 点击「返回筛选结果」回到本人工作区</p>
+    <p id="notice">开发者主要从事金融行业工作，岗位检索、技能识别和匹配评分优先适配金融岗位。其他行业也可使用，部分岗位的技能要求和评分依据可能需要手动调整。</p>
+    <div id="onboard" hidden><strong>先写下你会做的事</strong><p>设置求职方向、地区和经历，核对技能后即可按岗位匹配。也可以先打开离线演示。</p><button class="primary" id="start-profile">设置求职方向</button></div>
     <p id="message" role="status" aria-live="polite"></p>
+    <section id="find" class="panel ledger" hidden>
+      <h2>查找公开职位</h2>
+      <p class="meta">只发送下方查询词、地区或公开的雇主标识。导入前核对来源和适用主体。</p>
+      <div class="grid">
+        <label>来源<select id="provider"><option value="shixiseng">实习僧 · 国内公开职位线索</option><option value="arbeitnow">Arbeitnow · 最新一页，欧洲为主</option><option value="greenhouse">Greenhouse · 指定雇主公开职位</option><option value="web">Bing · 公开招聘线索</option></select></label>
+        <label>职位关键词<input id="query" placeholder="例如 Engineer 或 茶饮师"></label>
+        <label>地区（留空不限）<input id="place"></label>
+        <label>Greenhouse 雇主标识<input id="token" placeholder="公开职位页上的 board token"></label>
+      </div>
+      <div class="row-actions"><button class="primary" id="lookup">搜索公开职位</button><button id="to-desk">去 BOSS / 猎聘检索</button></div>
+      <div id="hits"></div>
+      <section class="block"><h2>雇主资料</h2><p class="meta">维基百科检索返回候选条目。核对法定主体、原始披露和资料日期，确认后在岗位记录里补充正式来源。</p>
+        <div class="grid"><label>雇主名称<input id="org"></label><label>检索语言<select id="lang"><option value="zh">中文</option><option value="en">English</option></select></label></div>
+        <div class="row-actions"><button id="org-search">查询雇主资料</button></div><div id="evidence"></div>
+      </section>
+    </section>
+    <section id="desk" class="panel ledger" hidden>
+      <h2>投递助手</h2><p class="meta">默认只筛选。独立窗口需本人登录。遇到验证、额外问题、重复记录或身份不清时请停下核对。</p>
+      <div class="grid">
+        <label>平台<select id="site"><option value="boss">BOSS 直聘</option><option value="liepin">猎聘</option></select></label>
+        <label>浏览器<select id="channel"><option value="msedge">Edge</option><option value="chrome">Chrome</option></select></label>
+        <label>职位关键词<input id="platform-query"></label>
+        <label>只读筛选 · 0 连续读取，1–20 单批上限<input type="number" min="0" max="20" value="1" id="limit"></label>
+      </div>
+      <div class="row-actions"><button id="open-platform">打开平台</button><button id="capture" class="primary">读取当前页 · 只筛选</button><button id="close-platform">关闭平台窗口</button><button class="danger" id="stop">停止本轮</button></div>
+      <p id="progress" role="status"></p>
+      <details><summary>首次使用与依赖</summary><p>在启动工作台的 Python 环境中运行 <code>python -m pip install playwright Pillow pypdfium2</code>，并准备 Edge 或 Chrome。平台窗口打开后，选择地区，打开完整单岗或搜索结果，再回到这里读取。平台规则优先。截图、历史导入和待核项目请手动核实。</p></details>
+      <section class="block"><h3>本轮名单</h3><p>在筛选看板打开具体岗位，核对条件与两类来源，再点「加入本轮」。单次最多选 8 个同平台岗位。</p>
+        <div id="queue"></div>
+        <div class="grid"><label>本轮操作<select id="mode"><option value="">只筛选</option><option value="chat">自动沟通</option><option value="formal">自动沟通并正式投递</option></select></label>
+        <label>正式投递所用的平台简历版本<input id="version" placeholder="仅正式投递时填写"></label></div>
+        <div class="row-actions"><label class="button file-button">预览简历图或单页 PDF<input type="file" id="picture" accept=".pdf,.jpeg,.jpg,.webp,.png"></label><button id="clear-image">清空材料</button></div>
+        <img id="preview" alt="将发送的简历图" hidden>
+        <label class="inline"><input type="checkbox" id="attach" disabled>将上方图片发给本轮所有收件人</label>
+        <button id="review">核对名单与逐岗招呼语</button>
+        <div id="plan" hidden><div id="recipients"></div>
+        <label class="inline"><input type="checkbox" id="authorize">我已核实平台规则、接收人、内容及材料，授权对以上岗位执行所列真实操作。打开沟通入口时平台可能自动问候。</label>
+        <button id="run" class="danger" disabled>确认执行本轮</button></div>
+      </section>
+    </section>
+    <section id="backup" class="panel ledger" hidden>
+      <h2>筛选历史</h2><div id="rounds"></div>
+      <section class="block"><h3>私人台账备份</h3><p>含职位、核对记录、投递进度、回执与联系锁。请妥善保管。填 0 导出全部，填上次导出的本机版本号只取有变化的岗位。合并会保留本地已填的状态和实投信息。</p>
+        <label>从版本号之后导出<input id="since" type="number" min="0" value="0"></label>
+        <div class="row-actions"><button id="save-backup">导出 JSON</button><label class="button file-button">合并本人备份或旧投递台账<input id="restore" type="file" accept=".json"></label></div>
+      </section>
+    </section>
     <section id="board" aria-label="筛选看板">
       <div class="filters">
         <label>检索日期<select id="day"></select></label>
@@ -47,6 +104,7 @@
     <section id="ledger" class="panel ledger" aria-label="已确认投递" hidden>
       <div class="ledger-head"><h2>已确认投递</h2><button id="export">导出台账 JSON</button></div>
       <div id="applications"></div>
+      <section class="block"><h3>联系记录</h3><div id="receipts"></div></section>
     </section>
   </main>
   <dialog id="editor" aria-labelledby="dialog-title">

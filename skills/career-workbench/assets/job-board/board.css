@@ -66,3 +66,37 @@ textarea { resize: vertical; min-height: 70px; }
   #list { max-height: 230px; overflow-y: auto; }
   .ledger-head { flex-wrap: wrap; }
 }
+
+.brand { font-size: 11px !important; letter-spacing: 2px; color: var(--green); font-weight: 800; }
+.top h1 { font-size: 32px; margin-top: 5px; }
+nav { flex-wrap: wrap; gap: 0 22px; }
+nav button:last-child { margin-left: auto; font-weight: 400; font-size: 13px; }
+#notice { font-size: 13px; margin: 14px 0 2px; color: var(--muted); }
+#onboard, #demo-hint { margin-top: 14px; background: #e1ece2; padding: 16px 20px; border-radius: 10px; }
+#onboard button { margin-top: 10px; }
+#demo-hint, .review-note { color: #853510; background: #fff1de; padding: 8px; }
+#list { max-height: 69vh; overflow-y: auto; }
+.list-panel { position: sticky; top: 12px; }
+.score { font-weight: 600; color: var(--green) !important; margin-top: 4px; }
+.grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin-top: 16px; }
+.grid label, .filters label { min-width: 0; }
+.inline { display: flex; gap: 7px; align-items: start; margin: 12px 0; font-size: 15px; }
+.inline input { flex-shrink: 0; margin-top: 5px; }
+details, .block p, #queue p, #hits, #progress, #plan, #since, .block button { margin: 9px 0; }
+summary { cursor: pointer; color: var(--green); font-weight: 600; }
+.original, .review-note { white-space: pre-wrap; overflow-wrap: anywhere; }
+.danger { color: #892e11; border-color: #c48c71; font-weight: 600; }
+#preview { width: min(450px,100%); border: 1px solid var(--line); margin-top: 16px; }
+#rounds button, #queue button { margin: 4px 6px 4px 0; }
+#progress { color: var(--green); font-weight: 650; }
+#hits > .primary { margin-top: 14px; }
+#editor { width: min(560px, 95vw); }
+#editor textarea { min-height: 125px; }
+.dialog-actions { position: sticky; bottom: -22px; background: white; padding: 14px 0; }
+@media (max-width:720px) {
+  .grid { grid-template-columns: 1fr; }
+  .list-panel { position: static; }
+  #list { max-height: 240px; }
+  nav { gap: 0 14px; }
+  nav button:last-child { margin: 0; }
+}

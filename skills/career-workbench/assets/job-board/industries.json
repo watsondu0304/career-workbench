@@ -1,0 +1,208 @@
+{
+  "batches": [
+    {
+      "day": "2026-06-03",
+      "batch": "门店与配送",
+      "items": [
+        {
+          "kind": "job",
+          "employer": "示例茶铺",
+          "role": "茶饮师",
+          "city": "示例城",
+          "salary": "25元/小时",
+          "shift": "轮班",
+          "requirements": "健康证",
+          "jd": "负责奶茶制作、配方称量、备料与食品安全检查。交接班核对原料日期并填写消毒记录。须持健康证。",
+          "posting_id": "DEMO-1",
+          "sources": [
+            {
+              "label": "虚构岗位页",
+              "url": "https://jobs.example.invalid/open/1",
+              "subject": "示例茶铺",
+              "scope": "job",
+              "evidence": "负责奶茶制作、配方称量、备料与食品安全检查。交接班核对原料日期并填写消毒记录。须持健康证。",
+              "as_of": "2026-06-03"
+            },
+            {
+              "label": "虚构雇主介绍",
+              "subject": "示例茶铺",
+              "scope": "company",
+              "url": "https://org.example.invalid/about/1",
+              "evidence": "示例城的虚构用人主体，仅供界面练习。",
+              "as_of": "2026-06-02"
+            }
+          ]
+        },
+        {
+          "kind": "job",
+          "employer": "示例配送站",
+          "role": "外卖配送员",
+          "city": "示例城",
+          "salary": "每单7元",
+          "shift": "午晚高峰",
+          "requirements": "",
+          "jd": "负责外卖配送与路线规划，复核日单量、配送成本和异常订单。车辆和维护费用的承担方式需当面核实。",
+          "posting_id": "DEMO-2",
+          "sources": [
+            {
+              "label": "虚构岗位页",
+              "url": "https://jobs.example.invalid/open/2",
+              "subject": "示例配送站",
+              "scope": "job",
+              "evidence": "负责外卖配送与路线规划，复核日单量、配送成本和异常订单。车辆和维护费用的承担方式需当面核实。",
+              "as_of": "2026-06-03"
+            },
+            {
+              "label": "虚构雇主介绍",
+              "subject": "示例配送站",
+              "scope": "company",
+              "url": "https://org.example.invalid/about/2",
+              "evidence": "示例城的虚构用人主体，仅供界面练习。",
+              "as_of": "2026-06-02"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": "2026-06-03",
+      "batch": "项目与研究",
+      "items": [
+        {
+          "kind": "job",
+          "employer": "示例工程社",
+          "role": "项目工程师",
+          "city": "示例城",
+          "salary": "1.8万-2万元/月",
+          "shift": "白班",
+          "requirements": "建造师",
+          "jd": "负责工程验收、图纸校核和安全交底，维护工期台账。须持建造师证书。",
+          "posting_id": "DEMO-3",
+          "sources": [
+            {
+              "label": "虚构岗位页",
+              "url": "https://jobs.example.invalid/open/3",
+              "subject": "示例工程社",
+              "scope": "job",
+              "evidence": "负责工程验收、图纸校核和安全交底，维护工期台账。须持建造师证书。",
+              "as_of": "2026-06-03"
+            },
+            {
+              "label": "虚构雇主介绍",
+              "subject": "示例工程社",
+              "scope": "company",
+              "url": "https://org.example.invalid/about/3",
+              "evidence": "示例城的虚构用人主体，仅供界面练习。",
+              "as_of": "2026-06-02"
+            }
+          ]
+        },
+        {
+          "kind": "job",
+          "employer": "示例研究室",
+          "role": "投研分析员",
+          "city": "示例城",
+          "salary": "15000元/月",
+          "shift": "白班",
+          "requirements": "",
+          "jd": "整理财务报表，开展行业研究、估值与财务建模，交付可复核假设和简报。",
+          "posting_id": "DEMO-4",
+          "sources": [
+            {
+              "label": "虚构岗位页",
+              "url": "https://jobs.example.invalid/open/4",
+              "subject": "示例研究室",
+              "scope": "job",
+              "evidence": "整理财务报表，开展行业研究、估值与财务建模，交付可复核假设和简报。",
+              "as_of": "2026-06-03"
+            },
+            {
+              "label": "虚构雇主介绍",
+              "subject": "示例研究室",
+              "scope": "company",
+              "url": "https://org.example.invalid/about/4",
+              "evidence": "示例城的虚构用人主体，仅供界面练习。",
+              "as_of": "2026-06-02"
+            }
+          ]
+        },
+        {
+          "kind": "job",
+          "employer": "示例工艺坊",
+          "role": "陶瓷修复师",
+          "city": "示例城",
+          "salary": "面议",
+          "shift": "白班",
+          "requirements": "",
+          "jd": "进行釉色比对、缺口修补和器物建档，整理修复前后影像并交付说明。",
+          "posting_id": "DEMO-5",
+          "sources": [
+            {
+              "label": "虚构岗位页",
+              "url": "https://jobs.example.invalid/open/5",
+              "subject": "示例工艺坊",
+              "scope": "job",
+              "evidence": "进行釉色比对、缺口修补和器物建档，整理修复前后影像并交付说明。",
+              "as_of": "2026-06-03"
+            },
+            {
+              "label": "虚构雇主介绍",
+              "subject": "示例工艺坊",
+              "scope": "company",
+              "url": "https://org.example.invalid/about/5",
+              "evidence": "示例城的虚构用人主体，仅供界面练习。",
+              "as_of": "2026-06-02"
+            }
+          ]
+        },
+        {
+          "kind": "lead",
+          "employer": "示例园区",
+          "role": "学徒计划",
+          "sources": [
+            {
+              "scope": "lead",
+              "label": "虚构说明会",
+              "evidence": "需核实地点和岗位编号。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": "2026-06-02",
+      "batch": "第一轮",
+      "items": [
+        {
+          "kind": "job",
+          "employer": "示例茶铺",
+          "role": "茶饮师",
+          "city": "示例城",
+          "salary": "25元/小时",
+          "shift": "轮班",
+          "requirements": "健康证",
+          "jd": "负责奶茶制作、配方称量、备料与食品安全检查。交接班核对原料日期并填写消毒记录。须持健康证。",
+          "posting_id": "DEMO-1",
+          "sources": [
+            {
+              "label": "虚构岗位页",
+              "url": "https://jobs.example.invalid/open/1",
+              "subject": "示例茶铺",
+              "scope": "job",
+              "evidence": "负责奶茶制作、配方称量、备料与食品安全检查。交接班核对原料日期并填写消毒记录。须持健康证。",
+              "as_of": "2026-06-03"
+            },
+            {
+              "label": "虚构雇主介绍",
+              "subject": "示例茶铺",
+              "scope": "company",
+              "url": "https://org.example.invalid/about/1",
+              "evidence": "示例城的虚构用人主体，仅供界面练习。",
+              "as_of": "2026-06-02"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

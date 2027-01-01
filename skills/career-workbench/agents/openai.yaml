@@ -1,4 +1,4 @@
 interface:
   display_name: "求职工作台"
-  short_description: "分批核验岗位、关联投递版本，按个人贡献定制中英文简历，练习测评与面试"
+  short_description: "按真实技能检索和筛选岗位，核对投递回执、定制双语简历，练习测评与面试"
   default_prompt: "用 $career-workbench 对照这份 JD 和我的简历，改写最相关的经历，再用改好的版本问我一道面试题。"

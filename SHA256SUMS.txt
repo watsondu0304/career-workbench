@@ -1,0 +1,2 @@
+b264d9db823b6a2694e0104103b7025a593b27d68e8ae31495e91d0f9fe7badc  career-workbench.zip
+7d3ac0be7ed181da0fd4bb3405edd76cd457baf7b28822917b482a43ba7a3f61  CareerWorkbench.exe

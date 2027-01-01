@@ -5,7 +5,9 @@ const states = {open: "待筛", keep: "留意", hide: "已划掉", applied: "已
 let model = {revision: 0, records: []};
 let category = "job";
 let selected = null;
-let showLedger = false;
+let section = "board";
+let demo = false;
+let ready = false;
 let pending = false;
 let submitEdit;
 
@@ -28,12 +30,12 @@ function message(text, isError = false) {
   byId("message").classList.toggle("error", isError);
 }
 
-async function request(path, payload) {
+async function request(path, payload, personal = false) {
   const options = payload === undefined ? {} : {
     method: "POST", headers: {"Content-Type": "application/json", "X-Career-Board": "1"},
     body: JSON.stringify(payload),
   };
-  const response = await fetch(path, options);
+  const response = await fetch(demo && !personal ? path.replace("/api/", "/api/demo/") : path, options);
   const body = await response.json();
   if (!response.ok) {
     const error = new Error(body.error || "操作未完成。");
@@ -75,6 +77,10 @@ function setModel(data) {
   if (data.revision < model.revision) return;
   model = data;
   updateFilters();
+  if (!ready) {
+    restoreView(data.view);
+    ready = true;
+  }
   render();
 }
 
@@ -91,11 +97,9 @@ function toggle(node, active) {
 }
 
 function render() {
-  toggle(byId("board-tab"), !showLedger);
-  toggle(byId("ledger-tab"), showLedger);
-  byId("board").hidden = showLedger;
-  byId("ledger").hidden = !showLedger;
-  if (showLedger) return renderLedger();
+  updateNav();
+  if (section === "ledger") return renderLedger();
+  if (section !== "board") return;
 
   const day = byId("day").value;
   const batch = byId("batch").value;
@@ -109,7 +113,7 @@ function render() {
   const visible = today.filter(r =>
     r.appearances.some(a => a.day === day && (!batch || batch === a.batch)) &&
     (!phase || status(r) === phase) &&
-    [identity(r), r.role, r.summary].join(" ").toLocaleLowerCase().includes(query));
+    [identity(r), r.role, r.summary, r.detail.jd].join(" ").toLocaleLowerCase().includes(query));
   for (const [id, kind, label] of [["jobs", "job", "具体岗位"], ["leads", "lead", "待核线索"]]) {
     const tab = byId(id);
     tab.textContent = label + " " + visible.filter(r => r.kind === kind).length;
@@ -123,6 +127,7 @@ function render() {
     const row = button("", () => { selected = r.id; render(); }, "record");
     row.setAttribute("aria-current", String(selected === r.id));
     row.append(el("strong", r.role), el("small", [r.employer, r.city, states[status(r)]].filter(Boolean).join(" · ")));
+    row.append(el("small", scoreLabel(r), "score"));
     list.append(row);
   }
   if (!rows.length) list.append(el("p", "当前筛选下没有记录。", "empty"));
@@ -131,6 +136,7 @@ function render() {
   const rec = rows.find(r => r.id === selected);
   if (rec) renderDetail(target, rec);
   else target.append(el("p", "选择岗位或线索查看来源。", "muted"));
+  remember();
 }
 
 function block(parent, title) {
@@ -158,18 +164,25 @@ function renderDetail(target, r) {
     }
   }
   target.append(el("strong", states[status(r)]), actions);
+  if (r.kind === "job") renderFit(target, r);
   const sources = block(target, "来源与核对");
+  sources.append(button("补充来源", () => sourceForm(r)));
+  if (!demo) sources.append(button("查询雇主资料", () => company(r)));
   for (const src of r.sources) {
     const item = el("div", undefined, "source");
     const label = el(src.url ? "a" : "strong", src.label);
     if (src.url) { label.href = src.url; label.target = "_blank"; label.rel = "noopener noreferrer"; }
-    item.append(label, el("p", src.evidence));
+    item.append(label, el("small", " · " + ({company:"雇主", job:"岗位", lead:"线索"})[src.scope] + " · " + (src.subject || "主体待核")), el("p", src.evidence));
     if (src.as_of) item.append(el("p", "来源日期 " + src.as_of, "meta"));
     if (src.finding) item.append(el("p", src.checked_on + " 核对 · " + src.finding));
     item.append(button(src.finding ? "更新核对记录" : "记录核对结果", () => checkForm(r, src)));
     sources.append(item);
   }
-  if (r.kind === "lead") return;
+  renderTimeline(target, r);
+  if (r.kind === "lead") {
+    target.append(button("核实为岗位",()=>manualForm(r),"primary"));
+    return;
+  }
   const materials = block(target, "简历与投递");
   materials.append(el("p", "准备使用的版本 · " + (r.resume_version || "待指定")));
   const controls = el("div", undefined, "row-actions");
@@ -181,6 +194,7 @@ function renderDetail(target, r) {
     controls.append(button("登记已投递", () => applicationForm(r), "primary"));
   }
   materials.append(controls);
+  if (r.application) materials.append(button("记录进度", () => stageForm(r)));
 }
 
 function applicationText(app) {
@@ -195,6 +209,7 @@ function ledgerRecords() {
 
 function renderLedger() {
   const records = ledgerRecords();
+  renderReceipts();
   byId("export").disabled = !records.length;
   const box = byId("applications");
   box.replaceChildren();
@@ -203,6 +218,7 @@ function renderLedger() {
     const row = el("article", undefined, "ledger-row");
     row.append(el("h3", r.role), el("p", identity(r), "meta"), el("p", applicationText(r.application)),
       button("修改实投信息", () => applicationForm(r)));
+    row.append(el("p", [r.detail.stage, r.detail.receipt].filter(Boolean).join(" · ")), button("回看岗位", () => goTo(r)));
     box.append(row);
   }
 }
@@ -215,6 +231,7 @@ async function exportLedger() {
     city: r.city, campaign: r.campaign, team: r.team, posting_url: r.posting_url || null,
     applied_on: r.application.applied_on || null,
     confirmed_on: r.application.confirmed_on, resume_version: r.application.resume_version || null,
+    detail: {receipt:r.detail.receipt || "",stage:r.detail.stage || ""},
   }));
   const url = URL.createObjectURL(new Blob([JSON.stringify({applications}, null, 2)], {type: "application/json"}));
   const link = el("a");
@@ -260,7 +277,9 @@ function checkForm(r, src) {
   byId("dialog-context").textContent += " · " + src.label;
   const checked = addField("本次核对日期", "date", localToday(), true);
   const note = addField("看到了什么，哪些条件仍待核实", "textarea", src.finding, true);
-  submitEdit = () => edit({action: "check", id: r.id, revision, source_id: src.id, checked_on: checked.value, finding: note.value});
+  const subject = addField("核对后的适用主体", "text", src.subject || "", true);
+  const scope = choice("资料类型", [["job","岗位"],["company","雇主"],["lead","线索"]], src.scope);
+  submitEdit = () => edit({action: "check", id: r.id, revision, source_id: src.id, checked_on: checked.value, finding: note.value,subject:subject.value,scope:scope.value});
   note.focus();
 }
 
@@ -269,13 +288,14 @@ function applicationForm(r) {
   const revision = beginForm(r, saved ? "修改实投信息" : "登记已投递", saved ? "保存实投信息" : "确认登记");
   const date = addField("实际投递日期（未知可留空）", "date", saved ? saved.applied_on : "");
   const version = addField("实际递交的简历版本（未知可留空）", "text", saved ? saved.resume_version : r.resume_version);
+  const receipt = addField("回执或确认依据", "text", r.detail.receipt || "");
   const label = el("label", undefined, "check");
   const confirm = el("input");
   confirm.type = "checkbox"; confirm.required = true;
   label.append(confirm, document.createTextNode("我确认已实际投递这个岗位。"));
   byId("fields").append(label);
   submitEdit = () => edit({action: saved ? "amend" : "apply", id: r.id, revision, confirmed: confirm.checked,
-    applied_on: date.value, resume_version: version.value});
+    applied_on: date.value, resume_version: version.value, receipt: receipt.value});
 }
 
 async function save(path, payload, success) {
@@ -283,7 +303,10 @@ async function save(path, payload, success) {
   pending = true;
   byId("save").disabled = true;
   try {
-    setModel(await request(path, payload));
+    const result = await request(path, payload);
+    invalidate();
+    setModel(result);
+    if (path === "/api/import") showBatch(payload.batches[0].day, payload.batches[0].batch, payload.batches[0].items[0].kind);
     if (byId("editor").open) byId("editor").close();
     message(success);
   } catch (error) {
@@ -316,14 +339,11 @@ byId("decision").addEventListener("change", render);
 byId("search").addEventListener("input", render);
 byId("jobs").addEventListener("click", () => { category = "job"; render(); });
 byId("leads").addEventListener("click", () => { category = "lead"; render(); });
-byId("board-tab").addEventListener("click", () => { showLedger = false; render(); });
-byId("ledger-tab").addEventListener("click", () => { showLedger = true; render(); refresh(); });
+byId("board-tab").addEventListener("click", () => navigate("board"));
+byId("ledger-tab").addEventListener("click", () => navigate("ledger"));
 byId("refresh").addEventListener("click", refresh);
 byId("export").addEventListener("click", exportLedger);
-byId("sample").addEventListener("click", async () => {
-  try { await save("/api/import", await request("/example.json"), "虚构示例已载入。"); }
-  catch (error) { message(error.message, true); }
-});
+byId("sample").addEventListener("click", () => changeMode());
 byId("import").addEventListener("change", async event => {
   const input = event.target;
   const file = input.files[0];
@@ -334,4 +354,4 @@ byId("import").addEventListener("change", async event => {
   } catch (error) { message(error.message, true); }
   finally { input.value = ""; }
 });
-refresh();
+// workbench.js binds the tools before the first refresh.

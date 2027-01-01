@@ -2,13 +2,33 @@
 
 **简体中文** · [English](README.en.md)
 
-**v1.1.0** · [下载技能 ZIP](https://github.com/watsondu0304/career-workbench/raw/refs/tags/v1.1.0/career-workbench.zip) · [版本说明](RELEASE_NOTES.md)
+**v1.2.0** · [下载 Windows 助手](https://github.com/watsondu0304/career-workbench/raw/refs/tags/v1.2.0/CareerWorkbench.exe) · [下载技能 ZIP](https://github.com/watsondu0304/career-workbench/raw/refs/tags/v1.2.0/career-workbench.zip) · [版本说明](RELEASE_NOTES.md) · [校验值](SHA256SUMS.txt)
+
+> 开发者主要从事金融行业工作，工具在岗位检索、技能识别和匹配评分上优先适配了金融岗位。其他行业也可以使用，部分岗位的技能要求和评分依据可能需要手动调整。
 
 求职工作台可以从一份旧简历、一张岗位截图，或者几段零散的经历开始。把你做过的事和想投的岗位交给它，它会对照招聘要求，挑出最相关的经历，沿用你的模板或使用内置单栏模板，整理成中文或英文简历。需要照片时，你再提供自己的照片。
 
 投递前，可以在本地看板按日期和批次筛选岗位、核对来源。投递后，逐岗记下实际递交的简历版本，方便练习测评和模拟面试。可作为技能用于 Codex、Claude 和 Google Antigravity，也可将文字指南用于 DeepSeek、豆包及其他能阅读材料的 AI 聊天客户端。
 
 Career Workbench turns your experience and a job description into a tailored résumé in Chinese or English. Screen openings on a local board, track the résumé you sent, practise assessments and rehearse interviews. [Read the English guide](README.en.md).
+
+## 从一个目标岗位开始
+
+1. **填写个人资料。** 输入想做的工作、地区、经历和实际掌握的技能。按岗位补充排班、证照、偏好和薪资底线。可输入自定义行业、关键词和评分权重。比如茶饮师可写备料与食安，配送员可写路线和单量，工程岗可写图纸与验收，投研岗可写行业研究与估值。先核对推荐词，再加入本人的技能。
+2. **找职位、核对证据。** 「联网检索」可查实习僧公开入口、Bing 线索、Arbeitnow 最新一页或指定雇主的 [Greenhouse 职位](https://docs.greenhouse.io/job-board.html)。在单岗下查中英文维基百科候选主体，逐项补上雇主原始披露、日期和核对结果。地区与来源的覆盖会变化。职位和线索分列，缺少证据时保留待核。
+3. **选择下一步。** 看板分别展示个人技能、岗位要求、薪资口径、硬门槛和匹配依据。对照完整 JD 更新后可重评、改简历、核对招呼语，或回看跨批次的投递进度。
+
+![跨行业看板的虚构示例](job-board-preview.png)
+
+## Windows 投递助手
+
+双击上方的 `CareerWorkbench.exe`。需要 Windows、.NET Framework 4.8 和本机 Python 3.8+，建议使用 3.11–3.13。单个 EXE 内含技能文件，启动后用默认浏览器访问本机工作台。通过 `CW_PYTHON` 可指定 python.exe。退出时点「退出工作台」。这是未签名的公开构建，可核对 SHA-256 或从源码自行构建。
+
+基础看板和联网检索使用 Python 标准库。要使用平台窗口，请准备 Edge 或 Chrome，并在同一 Python 环境运行 `python -m pip install playwright Pillow pypdfium2`。后两个依赖用于图片与单页 PDF 预览。[浏览器依赖说明](https://playwright.dev/python/docs/browsers)
+
+- 在「投递助手」选择 BOSS 直聘或猎聘，打开独立窗口后本人登录，选城市和职位。默认只筛选，输入 0 可连续读取可见直链，遇到页末、无新增或验证即停止。筛选历史随读随存。
+- 在看板选 1 至 8 个同平台岗位加入本轮。沟通前预览接收人、招呼语和可选简历图。正式投递另选模式，使用平台当前版本。明确授权只对本轮有效。回执分别记录文字、图片和正式投递。结果不明时停止并保留联系锁。
+- 网站界面、账号状态和平台规则会影响可用性。仅在本地模拟页面验证了联系流程，真实消息、附件和申请提交尚未实测。请按平台规则使用。[匹配算法与操作手册](skills/career-workbench/references/assistant.md)
 
 ## 在本机筛选岗位
 
@@ -18,9 +38,15 @@ Career Workbench turns your experience and a job description into a tailored ré
 python career-workbench/scripts/job_board.py --data-dir career-private
 ```
 
-1. 想先试用时，选一个空的私人目录，点「载入虚构示例」。导入自己的检索时，照示例准备 JSON，点「导入批次 JSON」。选择日期和批次，分别查看具体岗位与待核线索，点开来源或核对截图，并记录看到了什么。
+1. 点「离线演示」体验虚构数据，点「返回筛选结果」回到本人记录。可手动录入、联网查找或导入批次 JSON。按日期、批次和状态筛选，点开来源记录看到了什么。
 2. 逐条点「留意」「划掉」或「恢复」。全日所有批次和线索均已处理后，日期会标出「已筛完」。同一岗位在不同检索日有各自的出现记录，共用一份投递记录。
 3. 为想投的岗位关联简历文件名。实际投出后，逐岗勾选确认，登记日期与递交版本。打开「投递台账」可查看或导出已确认记录。后续练面试时能找到当时交的那一份。[虚构岗位的看板预览](job-board-preview.png) · [看板用法与导入字段](skills/career-workbench/references/job-board.md)
+
+Windows 默认数据目录为 `%LOCALAPPDATA%\CareerWorkbench\Board`。旧用户先关闭旧版，备份私人目录，用 `CareerWorkbench.exe --data-dir "D:\career-private"` 指定原目录，示例路径请换成自己的。首次升级 v1.1 数据库会先备份。可在「历史与备份」合并旧版投递 JSON 或导出增量。只合并本人可信备份。网页导入上限为 8 MiB，较大的台账请退出工作台后直接复制数据库文件。
+
+## 构建与自检
+
+在仓库根目录运行 `python -B -m unittest discover -s tests`。Windows PowerShell 中执行 `.\windows\build.ps1 -Python python`，按文件清单打包、用系统 .NET 编译器构建 EXE，并运行离线自检。可用 `Start-Process .\CareerWorkbench.exe -ArgumentList --self-test -Wait -PassThru` 查看退出码，0 表示通过。安装可选依赖并准备 Chrome 后可运行 `python -B tests/browser_checks.py`，使用本地测试页面验证交互。源码编译的 EXE 可能因构建时间产生不同散列。
 
 ## 第一次用它改简历
 
